@@ -1,0 +1,124 @@
+# YOLOv8 to ONNX Configuration
+# This file contains default settings for model conversion and benchmarking
+
+# Model conversion settings
+conversion:
+  # Input image size for conversion (height, width)
+  input_size: [640, 640]
+  
+  # Batch sizes to generate models for
+  batch_sizes: [1, 4, 8, 16]
+  
+  # ONNX opset version
+  opset_version: 11
+  
+  # Whether to simplify the ONNX model
+  simplify: true
+  
+  # Whether to use dynamic input shapes
+  dynamic_axes: false
+  
+  # Whether to use half precision (FP16)
+  half_precision: false
+  
+  # Export format options
+  formats: ["onnx"]
+
+# Inference settings
+inference:
+  # Confidence threshold for detections
+  confidence_threshold: 0.5
+  
+  # Non-Maximum Suppression threshold
+  nms_threshold: 0.45
+  
+  # Input image sizes to test
+  input_sizes:
+    - [416, 416]
+    - [640, 640]
+    - [1024, 1024]
+  
+  # ONNX Runtime providers to use
+  providers:
+    - "CPUExecutionProvider"
+    - "CUDAExecutionProvider"
+    - "TensorrtExecutionProvider"
+
+# Benchmark settings
+benchmark:
+  # Number of inference runs for benchmarking
+  num_runs: 100
+  
+  # Number of warmup runs before benchmarking
+  warmup_runs: 10
+  
+  # Batch sizes to test
+  batch_sizes: [1, 2, 4, 8, 16, 32]
+  
+  # Different precision modes to test
+  precisions: ["fp32", "fp16"]
+  
+  # Optimization levels
+  optimization_levels: ["basic", "extended"]
+  
+  # Whether to collect memory usage statistics
+  collect_memory_stats: true
+  
+  # Whether to test with different thread counts
+  test_threading: true
+  
+  # Thread counts to test (0 means use all available)
+  thread_counts: [0, 1, 2, 4, 8]
+
+# Visualization settings
+visualization:
+  # Plot style
+  style: "seaborn-v0_8"
+  
+  # Color palette
+  palette: "husl"
+  
+  # Figure size (width, height)
+  figure_size: [12, 8]
+  
+  # DPI for saved plots
+  dpi: 300
+  
+  # Plot formats to save
+  formats: ["png", "pdf"]
+
+# Output settings
+output:
+  # Base directory for outputs
+  base_dir: "output"
+  
+  # Directory structure
+  directories:
+    models: "models"
+    benchmarks: "benchmarks"
+    plots: "plots"
+    reports: "reports"
+  
+  # File naming patterns
+  naming:
+    onnx_model: "yolov8_{input_size}_batch{batch_size}.onnx"
+    benchmark_results: "benchmark_{timestamp}.json"
+    plots: "{plot_type}_{config}.png"
+
+# Model paths (to be overridden by command line or environment)
+models:
+  # YOLOv8 model variants
+  yolov8n: "yolov8n.pt"
+  yolov8s: "yolov8s.pt"
+  yolov8m: "yolov8m.pt"
+  yolov8l: "yolov8l.pt"
+  yolov8x: "yolov8x.pt"
+  
+  # Custom model path
+  custom: null
+
+# Logging settings
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: null  # Set to path for file logging
